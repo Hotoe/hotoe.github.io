@@ -1,44 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hotoe</title>
-  <link rel="icon" href="https://raw.githubusercontent.com/hotoe/Main/main/assets/logo/pwt.png">
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-content: center;
-      justify-items: center;
-      gap: 16px;
-      padding: 24px;
-      background: #111118;
-      color: #eee;
-      font-family: system-ui, sans-serif;
-      text-align: center;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Hotoe</title>
+<link rel="icon" href="https://raw.githubusercontent.com/hotoe/Main/main/assets/logo/pwt.png">
+<style>
+    :root {
+        --bg: #111118;
+        --text: #eeeef5;
+        --muted: #b4b4c6;
+        --accent: #9999ff;
+        --on-accent: #111118;
     }
+    @media (prefers-color-scheme: light) {
+        :root {
+            --bg: #f6f6ff;
+            --text: #1c1c28;
+            --muted: #50505f;
+            --accent: #5a5ad6;
+            --on-accent: #ffffff;
+        }
+    }
+
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, sans-serif;
+        text-align: center;
+    }
+    section {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        padding: 24px;
+    }
+    .first-impression { min-height: 100vh; min-height: 100svh; }
+    .scroll-to-reach { min-height: 60vh; }
+
     img { width: 140px; }
     h1, p { margin: 0; }
+
+    a { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
     nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    a {
-      padding: 10px 24px;
-      border: 2px solid #9999ff;
-      border-radius: 999px;
-      color: #9999ff;
-      text-decoration: none;
+    nav a {
+        padding: 10px 24px;
+        border: 2px solid var(--accent);
+        border-radius: 999px;
+        text-decoration: none;
+        transition: background .2s, color .2s;
     }
-    a:hover, a:focus-visible { background: #9999ff; color: #111118; }
-  </style>
+    nav a:hover { background: var(--accent); color: var(--on-accent); }
+
+    .mini-spoiler {
+        max-width: 60ch;
+        color: var(--muted);
+        line-height: 1.7;
+    }
+</style>
 </head>
 <body>
-    <img src="https://raw.githubusercontent.com/hotoe/Main/main/assets/logo/pwt.png" alt="Hotoe logo">
-    <h1>Hotoe</h1>
-    <p>Build your desktop with HTML, JS and CSS.</p>
-    <nav>
-        <a href="https://github.com/hotoe/Main">Main</a>
-        <a href="https://github.com/hotoe/HotoeCLI">Hotoe CLI</a>
-    </nav>
+    <section class="first-impression">
+        <img src="https://raw.githubusercontent.com/hotoe/Main/main/assets/logo/pwt.png" alt="Hotoe logo">
+        <h1>Hotoe</h1>
+        <nav>
+            <a href="https://github.com/hotoe/Main">GitHub Repository</a>
+            <a href="https://github.com/hotoe/HotoeCLI/releases">Download</a>
+        </nav>
+    </section>
+    <section class="scroll-to-reach">
+        <p class="mini-spoiler">Hotoe is a way of quick DE building with HTML, JS and CSS. Its main focus is to make customizing your PC feel as easy as making a website layout without needing to learn niche languages such as QML.</p>
+        <p class="mini-spoiler">Instead of replacing web interfaces, Hotoe gives you tools to make them less demanding and more reliable. It is a compilation of dozens of design decisions you'd need to write yourself if you weren’t using Hotoe (with Electron or Tauri, for example).</p>
+        <p><a href="https://github.com/hotoe/Main#core-concept">Continue reading →</a></p>
+    </section>
 </body>
 </html>

@@ -515,57 +515,55 @@
 
     <!-- main -->
     <div id="stage">
-    <main id="room" inert>
-        <div id="zoom">
-            <div id="world">
-                <img id="bg" alt="" draggable="false" src="bg.webp">
+        <main id="room" inert>
+            <div id="zoom">
+                <div id="world">
+                    <img id="bg" alt="" draggable="false" src="bg.webp">
 
-                <div class="panel" data-menu="home">
-                    <img src="https://raw.githubusercontent.com/hotoe/Main/main/assets/logo/pwt.png" alt="Hotoe logo">
-                    <h1>Hotoe</h1>
-                    <nav>
-                        <a href="https://github.com/hotoe/Main">GitHub Repository</a>
-                        <a href="https://github.com/hotoe/HotoeCLI/releases">Download</a>
-                    </nav>
-                </div>
+                    <div class="panel" data-menu="home">
+                        <img src="https://raw.githubusercontent.com/hotoe/Main/main/assets/logo/pwt.png" alt="Hotoe logo">
+                        <h1>Hotoe</h1>
+                        <nav>
+                            <a href="https://github.com/hotoe/Main">GitHub Repository</a>
+                            <a href="https://github.com/hotoe/HotoeCLI/releases">Download</a>
+                        </nav>
+                    </div>
 
-                <div class="panel" data-menu="gallery">
-                    <h2>Gallery</h2>
-                    <p>Screenshots soon</p>
-                </div>
+                    <div class="panel" data-menu="gallery">
+                        <h2>Gallery</h2>
+                        <p>Screenshots soon</p>
+                    </div>
 
-                <div class="panel" data-menu="links">
-                    <h2>Useful links</h2>
-                    <a href="https://github.com/hotoe/Main/issues">Report a bug</a>
-                    <a href="https://github.com/hotoe/HotoeCLI">Hotoe CLI</a>
-                </div>
+                    <div class="panel" data-menu="links">
+                        <h2>Useful links</h2>
+                        <a href="https://github.com/hotoe/Main/issues">Report a bug</a>
+                        <a href="https://github.com/hotoe/HotoeCLI">Hotoe CLI</a>
+                    </div>
 
-                <div class="panel" data-menu="socials">
-                    <h2>Socials</h2>
-                    <a href="https://github.com/hotoe">GitHub</a>
-                    <p>Discord, Telegram soon</p>
-                </div>
+                    <div class="panel" data-menu="socials">
+                        <h2>Socials</h2>
+                        <a href="https://github.com/hotoe">GitHub</a>
+                        <p>Discord, Telegram soon</p>
+                    </div>
 
-                <div class="panel" data-menu="about">
-                    <h2>About</h2>
-                    <p>Hotoe is a way of quick DE building with HTML, JS and CSS. No QML needed.</p>
-                    <a href="https://github.com/hotoe/Main#core-concept">Continue reading →</a>
-                </div>
+                    <div class="panel" data-menu="about">
+                        <h2>About</h2>
+                        <p>Hotoe is a way of quick DE building with HTML, JS and CSS. No QML needed.</p>
+                        <a href="https://github.com/hotoe/Main#core-concept">Continue reading →</a>
+                    </div>
 
-                <div class="panel" data-menu="docs">
-                    <h2>Docs</h2>
-                    <a href="https://github.com/hotoe/Main#readme">README</a>
-                    <a href="https://github.com/hotoe/Main#core-concept">Core concept</a>
-                    <a href="https://github.com/hotoe/HotoeCLI#readme">CLI guide</a>
+                    <div class="panel" data-menu="docs">
+                        <h2>Docs</h2>
+                        <a href="https://github.com/hotoe/Main#readme">README</a>
+                        <a href="https://github.com/hotoe/Main#core-concept">Core concept</a>
+                        <a href="https://github.com/hotoe/HotoeCLI#readme">CLI guide</a>
+                    </div>
                 </div>
             </div>
-        </div>
-    </main>
+        </main>
 
-    <div id="sheet" class="expanded" role="dialog" aria-modal="true" inert></div>
-    <!-- fx> -->
-    <canvas id="fx" aria-hidden="true"></canvas>
-    <!-- <fx -->
+        <div id="sheet" class="expanded" role="dialog" aria-modal="true" inert></div>
+        <canvas id="fx" aria-hidden="true"></canvas>
     </div>
 
     <button id="back" type="button">← Back</button>
@@ -907,7 +905,7 @@
             sheet.style.visibility = openProgress > 0 ? 'visible' : 'hidden';
         }
 
-        const FX = {
+        const FX = { 
             out: 0.3,
             shrink: 0.5,
             pause: 0.2,
@@ -1070,7 +1068,16 @@
                     drag.restY = event.clientY;
                     restTimer = 0;
                 }
-                lookAt((event.clientX / innerWidth - 0.2) / 0.6, (event.clientY / innerHeight - 0.3) / 0.4);
+                const tall = innerHeight > innerWidth;
+                const span = tall ? Math.min(innerHeight * 0.3, 220) : innerHeight * 0.4;
+                const spanTop = tall ? innerHeight * 0.8 - span : innerHeight * 0.3;
+                lookAt((event.clientX / innerWidth - 0.2) / 0.6, (event.clientY - spanTop) / span);
+             /* lol,,, imagine you would use a ~^horisontal website with your screen turned vertically~~
+                i dont have to imagine...
+                   (˙~˙ ) 
+                   
+                        why is it ~^horizontal in general?
+                        should i think of vertical~~ version before its too late? */
             }
         });
 

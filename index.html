@@ -2,20 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="google-site-verification" content="bYhTmY9vOU6unhDfgLuliWnSz0JEiZ0uM0y-K6Dwz5I" />
-<meta name="msvalidate.01" content="5FB3928B7248B7AFBD9F677CCBD44E53" />
-<meta name="yandex-verification" content="aa58b8d009997311" />
+<meta name="google-site-verification" content="bYhTmY9vOU6unhDfgLuliWnSz0JEiZ0uM0y-K6Dwz5I">
+<meta name="msvalidate.01" content="5FB3928B7248B7AFBD9F677CCBD44E53">
+<meta name="yandex-verification" content="aa58b8d009997311">
 <link rel="canonical" href="https://hotoe.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hotoe">
-<meta property="og:description" content="Dtudkudkydfk (I use arch btw)">
+<meta property="og:description" content="And this is the Hotoe website">
 <meta property="og:url" content="https://hotoe.github.io/">
 <meta property="og:image" content="https://raw.githubusercontent.com/hotoe/Main/main/assets/logo/pwt.png">
-<meta name="description" content="Toolkit for ricing and decorating your desktop. One-minute quickstart. No QML needed. Open-source and available on GitHub (MIT License)">
+<meta name="description" content="Toolkit for ricing and decorating your desktop. One-minute quickstart. No QML needed. Open-source and available on GitHub (MIT License). No-JS version of the website is also available">
 <title>Hotoe</title>
 <link rel="icon" href="https://raw.githubusercontent.com/hotoe/Main/main/assets/logo/pwt.png">
+<script>document.documentElement.classList.add('js'); if (/iPhone|iPod|iPad/.test(navigator.userAgent)) {document.documentElement.classList.add('ios')}</script>
 <style>
     :root {
         --bg: #111118;
@@ -34,12 +35,24 @@
         }
     }
 
+/* ------ general no-js ------ */
     body {
         margin: 0;
         background: var(--bg);
         color: var(--text);
         font-family: system-ui, sans-serif;
         text-align: center;
+    }
+    h1, h2, p {
+        margin: 0;
+    }
+    a {
+        color: var(--accent);
+    }
+    a:focus-visible,
+    button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
     }
     section {
         box-sizing: border-box;
@@ -50,16 +63,27 @@
         gap: 20px;
         padding: 24px;
     }
-    .first-impression { min-height: 100vh; min-height: 100svh; }
-    .scroll-to-reach { min-height: 60vh; }
-
-    img { width: 140px; }
-    h1, p { margin: 0; }
-
-    a { color: var(--accent); }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .first-impression {
+        min-height: 100vh;
+        min-height: 100svh;
+    }
+    .first-impression img {
+        width: 140px;
+    }
+    .scroll-to-reach {
+        min-height: 60vh;
+    }
+    .mini-spoiler {
+        max-width: 60ch;
+        color: var(--muted);
+        line-height: 1.7;
+    }
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
     nav a {
         padding: 10px 24px;
         border: 2px solid var(--accent);
@@ -67,28 +91,940 @@
         text-decoration: none;
         transition: background .2s, color .2s;
     }
-    nav a:hover { background: var(--accent); color: var(--on-accent); }
+    nav a:hover {
+        background: var(--accent);
+        color: var(--on-accent);
+    }
 
-    .mini-spoiler {
-        max-width: 60ch;
+/* ==== JS is on ===== */
+    #room,
+    #intro,
+    #back {
+        display: none;
+    }
+    html.js #plain {
+        display: none;
+    }
+    html.js body {
+        overflow: hidden;
+        min-height: 100vh;
+        min-height: 100svh;
+    }
+
+
+    html.js #room {
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100lvh;
+        overflow: hidden;
+        overflow: clip;
+    }
+    #room * {
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+        touch-action: none;
+    }
+    #zoom {
+        position: absolute;
+        inset: 0;
+    }
+    #world {
+        position: absolute;
+        left: 0;
+        top: 0;
+        transform-origin: 0 0;
+        will-change: transform;
+    }
+    #bg {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+    .panel {
+        position: absolute;
+        box-sizing: border-box;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: safe center;
+        gap: 20px;
+        font-size: 28px;
+        text-shadow: 0 0 6px var(--bg), 0 0 14px var(--bg);
+    }
+    .panel h1 {
+        font-size: 64px;
+    }
+    .panel h2 {
+        font-size: 48px;
+    }
+    .panel img {
+        width: 140px;
+    }
+    #back {
+        position: fixed;
+        left: max(12px, env(safe-area-inset-left));
+        top: max(12px, env(safe-area-inset-top));
+        z-index: 2;
+        padding: 10px 18px;
+        font: inherit;
+        border: 2px solid var(--accent);
+        border-radius: 999px;
+        background: var(--bg);
+        color: var(--text);
+    }
+    #sheet {
+        display: none;
+    }
+    html.js #sheet {
+        display: flex;
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        box-sizing: border-box;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        flex-direction: column;
+        align-items: center;
+        justify-content: safe center;
+        padding: 72px 24px 32px;
+        /* the circle: the script sets its center and radius */
+        clip-path: circle(var(--radius, 0px) at var(--x, 50%) var(--y, 50%));
+        visibility: hidden;
+        pointer-events: none;
+        touch-action: pan-y;
+    }
+    html.js #sheet.open {
+        pointer-events: auto;
+    }
+    .expanded {
+        background: var(--bg);
+        color: var(--text);
+        font-size: 18px;
+        line-height: 1.6;
+    }
+/*.expanded[data-menu="about"] */
+    .content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+        max-width: 600px;
+    }
+    .expanded img {
+        width: 100px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        html.js #sheet {
+            inset: 10vh 14vw;
+            border-radius: 24px;
+        }
+    }
+
+/* ==== intro screen ==== */
+    html.js #intro {
+        display: flex;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100svh;
+        z-index: 3;
+        overflow: auto;
+        flex-direction: column;
+        align-items: center;
+        justify-content: safe center;
+        gap: 24px;
+        padding:
+            max(24px, env(safe-area-inset-top))
+            max(24px, env(safe-area-inset-right))
+            max(24px, env(safe-area-inset-bottom))
+            max(24px, env(safe-area-inset-left));
+        box-sizing: border-box;
+        background: var(--bg);
+    }
+    html.js #intro[hidden] {
+        display: none;
+    }
+    html.js body,
+    html.js #intro {
+        animation: from-browser-color 0.8s ease both;
+    }
+    #intro > * {
+        animation: appear 0.8s ease 0.5s both;
+    }
+    @keyframes from-browser-color {
+        from { background-color: Canvas; }
+    }
+    @keyframes appear {
+        from { opacity: 0; transform: translateY(8px); }
+    }
+    .steps {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+    .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+    .screen {
+        position: relative;
+        width: 200px;
+        height: 124px;
+        overflow: hidden;
+        border: 2px solid var(--muted);
+        border-radius: 12px;
+    }
+    .mini {
+        position: absolute;
+        left: 68px;
+        top: 36px;
+        width: 60px;
+        height: 48px;
+        border: 2px solid var(--accent);
+        border-radius: 6px;
+    }
+    .mini.side {
+        left: -40px;
+    }
+    .mini.side + .mini.side {
+        left: 176px;
+    }
+    .pointer {
+        position: absolute;
+        left: 90px;
+        top: 52px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--text);
+        border: 3px solid var(--accent);
+    }
+    .look .view {
+        position: absolute;
+        inset: 0;
+        animation: pan 4s ease-in-out infinite;
+    }
+    .look .pointer {
+        animation: sweep 4s ease-in-out infinite;
+    }
+    .hold .mini {
+        animation: grow 3s ease-in-out infinite;
+    }
+    .leave .mini {
+        animation: grow 3s ease-in-out infinite reverse;
+    }
+    .leave .pointer {
+        animation: away 3s ease-in-out infinite;
+    }
+    @keyframes pan {
+        0%, 100% { transform: translateX(80px); }
+        50% { transform: translateX(-80px); }
+    }
+    @keyframes sweep {
+        0%, 100% { transform: translateX(-70px); }
+        50% { transform: translateX(70px); }
+    }
+    @keyframes grow {
+        0%, 15% { transform: scale(1); }
+        70%, 90% { transform: scale(1.7); }
+    }
+    @keyframes tap-back {
+        0%, 15% { transform: none; }
+        50%, 60% { transform: translate(-64px, -36px); }
+        70% { transform: translate(-64px, -36px) scale(0.7); }
+        80%, 100% { transform: translate(-64px, -36px); }
+    }
+    @keyframes away {
+        0%, 15% { transform: none; }
+        60%, 90% { transform: translate(75px, 35px); }
+    }
+    .mini-back {
+        position: absolute;
+        left: 8px;
+        top: 8px;
+        padding: 3px 8px;
+        font-size: 11px;
+        border: 2px solid var(--accent);
+        border-radius: 999px;
+    }
+    .touch-only {
+        display: none;
+    }
+    @media (pointer: coarse) {
+        .touch-only {
+            display: inline;
+        }
+        .mouse-only {
+            display: none;
+        }
+        .leave .pointer {
+            animation-name: tap-back;
+        }
+    }
+    #continue {
+        min-width: 220px;
+        padding: 14px 32px;
+        font: inherit;
+        font-size: 18px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--on-accent);
+        cursor: pointer;
+    }
+    #continue:disabled {
+        opacity: .5;
+        cursor: progress;
+    }
+    #no-js {
+        font: inherit;
+        border: 0;
+        background: none;
         color: var(--muted);
-        line-height: 1.7;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html.js body,
+        html.js #intro,
+        #intro > *,
+        .screen * {
+            animation: none !important;
+        }
+    }
+
+/* safari fixes (iOS) */
+    html.ios {
+        --run: 80px;
+        --below: 20vh;
+    }
+    html.js.ios body {
+        overflow: visible;
+    }
+    html.js.ios #stage {
+        position: relative;
+        overflow: hidden;
+        height: calc(var(--run) + 100svh + var(--below));
+        touch-action: none;
+    }
+    html.js.ios #room {
+        top: var(--run);
+        overflow: visible;
+    }
+    html.js.ios #sheet {
+        position: absolute;
+        top: 0;
+        bottom: auto;
+        width: 100%;
+        height: 100%;
+        padding-top: calc(var(--run) + 72px);
+        padding-bottom: calc(var(--below) + 32px);
+    }
+    html.js.ios #intro {
+        top: var(--run);
+        box-shadow: 0 0 0 100vmax var(--bg);
     }
 </style>
 </head>
 <body>
-    <section class="first-impression">
-        <img src="https://raw.githubusercontent.com/hotoe/Main/main/assets/logo/pwt.png" alt="Hotoe logo">
-        <h1>Hotoe</h1>
-        <nav>
-            <a href="https://github.com/hotoe/Main">GitHub Repository</a>
-            <a href="https://github.com/hotoe/HotoeCLI/releases">Download</a>
-        </nav>
-    </section>
-    <section class="scroll-to-reach">
-        <p class="mini-spoiler">Hotoe is a way of quick DE building with HTML, JS and CSS. Its main focus is to make customizing your PC feel as easy as making a website layout without needing to learn niche languages such as QML.</p>
-        <p class="mini-spoiler">Instead of replacing web interfaces, Hotoe gives you tools to make them less demanding and more reliable. It is a compilation of dozens of design decisions you'd need to write yourself if you weren’t using Hotoe (with Electron or Tauri, for example).</p>
-        <p><a href="https://github.com/hotoe/Main#core-concept">Continue reading →</a></p>
-    </section>
+    <!-- no-JS version -->
+    <div id="plain">
+        <section class="first-impression">
+            <img src="https://raw.githubusercontent.com/hotoe/Main/main/assets/logo/pwt.png" alt="Hotoe logo">
+            <h1>Hotoe</h1>
+            <nav>
+                <a href="https://github.com/hotoe/Main">GitHub Repository</a>
+                <a href="https://github.com/hotoe/HotoeCLI/releases">Download</a>
+            </nav>
+        </section>
+        <section class="scroll-to-reach">
+            <p class="mini-spoiler">Hotoe is a way of quick DE building with HTML, JS and CSS. Its main focus is to make customizing your PC feel as easy as making a website layout without needing to learn niche languages such as QML.</p>
+            <p class="mini-spoiler">Instead of replacing web interfaces, Hotoe gives you tools to make them less demanding and more reliable. It is a compilation of dozens of design decisions you'd need to write yourself if you weren’t using Hotoe (with Electron or Tauri, for example).</p>
+            <p><a href="https://github.com/hotoe/Main#core-concept">Continue reading →</a></p>
+        </section>
+    </div>
+
+    <!-- intro screen -->
+    <div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+        <h2 id="intro-title">How to look around</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="screen look" aria-hidden="true">
+                    <div class="view">
+                        <div class="mini side"></div>
+                        <div class="mini side"></div>
+                        <div class="mini"></div>
+                    </div>
+                    <div class="pointer"></div>
+                </div>
+                <p><span class="mouse-only">Move the mouse</span><span class="touch-only">Slide your finger</span></p>
+            </div>
+            <div class="step">
+                <div class="screen hold" aria-hidden="true">
+                    <div class="mini"></div>
+                    <div class="pointer"></div>
+                </div>
+                <p><span class="mouse-only">Rest on a menu</span><span class="touch-only">Hold or tap a menu</span></p>
+            </div>
+            <div class="step">
+                <div class="screen leave" aria-hidden="true">
+                    <div class="mini"></div>
+                    <div class="mini-back touch-only">← Back</div>
+                    <div class="pointer"></div>
+                </div>
+                <p><span class="mouse-only">Move away to leave</span><span class="touch-only">Tap “← Back” at the top left</span></p>
+            </div>
+        </div>
+        <button id="continue" type="button" disabled>Loading…</button>
+        <button id="no-js" type="button">Visit the no-JS version</button>
+    </div>
+
+    <!-- main -->
+    <div id="stage">
+    <main id="room" inert>
+        <div id="zoom">
+            <div id="world">
+                <img id="bg" alt="" draggable="false" src="static/bg.webp">
+
+                <div class="panel" data-menu="home">
+                    <img src="https://raw.githubusercontent.com/hotoe/Main/main/assets/logo/pwt.png" alt="Hotoe logo">
+                    <h1>Hotoe</h1>
+                    <nav>
+                        <a href="https://github.com/hotoe/Main">GitHub Repository</a>
+                        <a href="https://github.com/hotoe/HotoeCLI/releases">Download</a>
+                    </nav>
+                </div>
+
+                <div class="panel" data-menu="gallery">
+                    <h2>Gallery</h2>
+                    <p>Screenshots soon</p>
+                </div>
+
+                <div class="panel" data-menu="links">
+                    <h2>Useful links</h2>
+                    <a href="https://github.com/hotoe/Main/issues">Report a bug</a>
+                    <a href="https://github.com/hotoe/HotoeCLI">Hotoe CLI</a>
+                </div>
+
+                <div class="panel" data-menu="socials">
+                    <h2>Socials</h2>
+                    <a href="https://github.com/hotoe">GitHub</a>
+                    <p>Discord, Telegram soon</p>
+                </div>
+
+                <div class="panel" data-menu="about">
+                    <h2>About</h2>
+                    <p>Hotoe is a way of quick DE building with HTML, JS and CSS. No QML needed.</p>
+                    <a href="https://github.com/hotoe/Main#core-concept">Continue reading →</a>
+                </div>
+
+                <div class="panel" data-menu="docs">
+                    <h2>Docs</h2>
+                    <a href="https://github.com/hotoe/Main#readme">README</a>
+                    <a href="https://github.com/hotoe/Main#core-concept">Core concept</a>
+                    <a href="https://github.com/hotoe/HotoeCLI#readme">CLI guide</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="sheet" class="expanded" role="dialog" aria-modal="true" inert></div>
+    </div>
+
+    <button id="back" type="button">← Back</button>
+
+    <script>
+        addEventListener('error', (event) => {
+            const button = document.getElementById('continue');
+            if (event.message && button.disabled) {
+                button.textContent = `Error on line ${event.lineno}: ${event.message}`;
+            }
+        });
+    </script>
+    <script>
+    (() => {
+        const PICTURE = { width: 5760, height: 2160 }
+        const VIEW = { width: 1920, height: 1080 }
+        const START = 'home'
+        const MENUS = [
+            { id: 'home',    x: 2500, y: 270,  width: 760, height: 540 },
+            { id: 'gallery', x: 580,  y: 270,  width: 760, height: 540 },
+            { id: 'links',   x: 4420, y: 270,  width: 760, height: 540 },
+            { id: 'socials', x: 580,  y: 1150, width: 760, height: 540 },
+            { id: 'about',   x: 2500, y: 1150, width: 760, height: 540 },
+            { id: 'docs',    x: 4420, y: 1150, width: 760, height: 540 },
+        ];
+
+        const LOCK_TIME = [0.5, 0.9]; // cursor hover time to focus ([center, edge])
+        const FREE_TIME = [0.7, 0.4]; // cursor hover time to unfocus the menu ([egde of the menu, screen border])
+        const ACCELERATION = 6;
+        const SOFT_SPEED = 1.35; // soft limit
+        const OVER_SPEED = 0.25; // share of the extra speed that is kept above it
+        const ZOOM = 0.25;
+        const SNAP_DISTANCE = 0.25;  // touch only
+        const REST_TIME = 0.5;       // touch only
+        const OPEN_TIME = 0.5;       // circle animation time
+
+        const room = document.getElementById('room');
+        const zoomLayer = document.getElementById('zoom');
+        const world = document.getElementById('world');
+        const background = document.getElementById('bg');
+        const intro = document.getElementById('intro');
+        const continueButton = document.getElementById('continue');
+        const noJsButton = document.getElementById('no-js');
+        const backButton = document.getElementById('back');
+        const sheet = document.getElementById('sheet');
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+        const camera = { x: 0.5, y: 0 }; // statt position
+        const target = { x: 0.5, y: 0 };
+        const screenSize = { width: 0, height: 0, scale: 1, rangeX: 0, rangeY: 0, above: 0 };
+        const reach = { left: 0, right: 1, top: 0, bottom: 1 };
+        const zoom = { scale: 1, originX: 0, originY: 0 };
+
+        let running = false;
+        let lastTime = 0;
+        let rate = 0; // current camera responsiveness
+
+        let mouse = null;
+        let touch = false;
+        let drag = null;
+        let dragged = false;
+        let restTimer = null; // seconds after the finger is released
+
+        let lockedPanel = null;
+        let hoveredPanel = null;
+        let lockProgress = 0;
+        let freeProgress = 0;
+        let lockMousePosition = null;
+        let openProgress = 0; // 0 == closed (circle animation)p
+        let sheetPanel = null;
+
+        const clamp = (value) => Math.min(1, Math.max(0, value));
+
+        const panels = new Map();
+        for (const menu of MENUS) {
+            const element = document.querySelector(`.panel[data-menu="${menu.id}"]`);
+            if (!element) {
+                console.warn(`No <div class="panel" data-menu="${menu.id}">`);
+                continue;
+            }
+            Object.assign(element.style, {
+                left: `${menu.x}px`,
+                top: `${menu.y}px`,
+                width: `${menu.width}px`,
+                height: `${menu.height}px`,
+            });
+            panels.set(element, menu);
+        }
+        world.style.width = `${PICTURE.width}px`;
+        world.style.height = `${PICTURE.height}px`;
+
+        function measure() {
+            const root = document.documentElement;
+            const width = room.clientWidth || innerWidth;
+            const height = room.clientHeight || innerHeight;
+
+            let above = 0;
+            let below = 0;
+            if (root.matches('.js.ios')) {
+                above = parseFloat(getComputedStyle(root).getPropertyValue('--run'));
+                below = Math.max(0, document.getElementById('stage').offsetHeight - above - height);
+            }
+
+            const scale = Math.max(
+                width / VIEW.width,
+                height / VIEW.height,
+                width / PICTURE.width,
+                (height + above + below) / PICTURE.height,
+            );
+            screenSize.width = width;
+            screenSize.height = height;
+            screenSize.scale = scale;
+            screenSize.above = above;
+            screenSize.rangeX = Math.max(0, PICTURE.width * scale - width);
+            screenSize.rangeY = Math.max(0, PICTURE.height * scale - height - above - below);
+
+            const points = [...panels.values()].map(focusPoint);
+            reach.left = Math.min(...points.map((point) => point.x));
+            reach.right = Math.max(...points.map((point) => point.x));
+            reach.top = Math.min(...points.map((point) => point.y));
+            reach.bottom = Math.max(...points.map((point) => point.y));
+        }
+
+        function lookAt(x, y) {
+            target.x = reach.left + (reach.right - reach.left) * clamp(x);
+            target.y = reach.top + (reach.bottom - reach.top) * clamp(y);
+        }
+
+        function focusPoint(menu) {
+            const { width, height, scale, rangeX, rangeY, above } = screenSize;
+            const left = (menu.x + menu.width / 2) * scale - width / 2;
+            const top = (menu.y + menu.height / 2) * scale - height / 2 - above;
+            return {
+                x: rangeX ? clamp(left / rangeX) : 0.5,
+                y: rangeY ? clamp(top / rangeY) : 0.5,
+            }
+        }
+
+        function distance(a, b) {
+            return Math.hypot(
+                (a.x - b.x) * screenSize.rangeX / screenSize.width,
+                (a.y - b.y) * screenSize.rangeY / screenSize.height,
+            );
+        }
+
+        function drawCamera() {
+            const left = camera.x * screenSize.rangeX;
+            const top = camera.y * screenSize.rangeY + screenSize.above;
+            world.style.transform = `translate(${-left}px, ${-top}px) scale(${screenSize.scale})`;
+        }
+
+        function onResize() {
+            measure();
+            if (lockedPanel)
+                Object.assign(target, focusPoint(panels.get(lockedPanel)));
+            drawCamera();
+        }
+
+        function lock(panel) {
+            unlock();
+            lockedPanel = panel;
+            sheetPanel = panel;
+            panel.classList.add('locked');
+
+            const content = document.createElement('div');
+            content.className = 'content';
+            content.innerHTML = panel.innerHTML;
+            sheet.replaceChildren(content);
+            sheet.dataset.menu = panel.dataset.menu;
+            sheet.scrollTop = 0;
+            sheet.classList.add('open');
+            sheet.inert = false;
+            Object.assign(target, focusPoint(panels.get(panel)));
+            rate = 0;
+            lockMousePosition = mouse && { ...mouse };
+            lockProgress = 0;
+            freeProgress = 0;
+        }
+
+        function unlock() {
+            if (lockedPanel) {
+                lockedPanel.classList.remove('locked');
+                sheet.classList.remove('open');
+                sheet.inert = true;
+                lockedPanel = null;
+                rate = 0;
+            }
+            lockProgress = 0;
+            freeProgress = 0;
+        }
+
+        function duration([atCenter, atEdge]) {
+            const offsetX = Math.abs(mouse.x / innerWidth - 0.5);
+            const offsetY = Math.abs(mouse.y / innerHeight - 0.5);
+            const edge = clamp(2 * Math.max(offsetX, offsetY));
+            return atCenter + (atEdge - atCenter) * edge;
+        }
+
+        function isCursorOnSheet() {
+            const box = sheet.getBoundingClientRect();
+            return mouse.x > box.left && mouse.x < box.right
+            && mouse.y > box.top && mouse.y < box.bottom;
+        }
+
+        function updateLocked(dt) {
+            if (lockMousePosition) { // only after the mouse actually moved
+                const moved = Math.hypot(mouse.x - lockMousePosition.x, mouse.y - lockMousePosition.y);
+                if (moved > 30) lockMousePosition = null;
+            }
+
+            if (!lockMousePosition && !isCursorOnSheet()) {
+                freeProgress += dt / duration(FREE_TIME);
+            } else {
+                freeProgress = Math.max(0, freeProgress - dt * 2);
+            }
+
+            if (freeProgress >= 1) unlock();
+        }
+
+        function updateFree(dt) { // returns how fast the camera should follow
+            lookAt((mouse.x / innerWidth - 0.2) / 0.6, (mouse.y / innerHeight - 0.55) / 0.3);
+
+            const panel = document.elementFromPoint(mouse.x, mouse.y)?.closest('.panel');
+            const almostArrived = distance(target, camera) < 0.25;
+
+            if (!panel || !almostArrived) {
+                lockProgress = Math.max(0, lockProgress - dt);
+                return 7;
+            }
+
+            if (panel !== hoveredPanel) {
+                hoveredPanel = panel;
+                lockProgress = 0;
+            }
+            lockProgress += dt / duration(LOCK_TIME);
+
+            const speed = 1.2 * (1 - lockProgress);
+            if (lockProgress >= 1) lock(panel);
+            return Math.max(speed, 0);
+        }
+
+        function moveCamera(dt, speed) {
+            rate = Math.min(speed, rate + ACCELERATION * dt);
+
+            if (reducedMotion.matches) {
+                camera.x = target.x;
+                camera.y = target.y;
+            } else {
+                const k = 1 - Math.exp(-rate * dt);
+                const stepX = (target.x - camera.x) * k;
+                const stepY = (target.y - camera.y) * k;
+                const length = distance(target, camera) * k;
+                const across = (reach.right - reach.left) * screenSize.rangeX / screenSize.width; // on narrow screens speed up horizontally
+                const soft = Math.max(SOFT_SPEED, across);
+                const speedNow = dt > 0 ? length / dt : 0;
+                const limit = speedNow > soft ? (soft + (speedNow - soft) * OVER_SPEED) / speedNow : 1;
+                camera.x += stepX * limit;
+                camera.y += stepY * limit;
+            }
+            drawCamera();
+        }
+
+        function nearestPanel() { // check for a snap
+            let nearest = null; let best = SNAP_DISTANCE;
+            for (const [panel, menu] of panels) {
+                const gap = distance(target, focusPoint(menu));
+                if (gap < best) {best = gap;nearest = panel;}
+            }
+            return nearest;
+        }
+
+        function updateRestTimer(dt) {
+            if (restTimer === null) return; const panel = nearestPanel();
+            if (!panel || distance(target, camera) > 0.15) return;
+
+            restTimer += dt;
+            if (restTimer > REST_TIME) {
+                restTimer = null;
+                drag = null;
+                lock(panel);
+            }
+        }
+
+        function updateZoom(dt) {
+            const panel = lockedPanel || hoveredPanel;
+            let maxScale = 1;
+            if (panel) {
+                const fitWidth = (innerWidth - 8) / (panel.offsetWidth * screenSize.scale);
+                const fitHeight = (innerHeight - 8) / (panel.offsetHeight * screenSize.scale);
+                // if menu is bigger than the screen stays clipped, we don't zoom into it
+                maxScale = Math.max(1, Math.min(1 + ZOOM, fitWidth, fitHeight));
+            }
+
+            let amount = 0;
+            if (lockedPanel) {
+                amount = 1 - freeProgress;
+            } else if (mouse) {
+                amount = lockProgress;
+            }
+
+            const followCursor = mouse && !lockedPanel;
+            let originX = screenSize.width / 2;
+            let originY = screenSize.height / 2;
+            if (followCursor) {
+                originX = mouse.x;
+                originY = mouse.y;
+            } else if (lockedPanel) {
+                const menu = panels.get(lockedPanel);
+                originX = (menu.x + menu.width / 2) * screenSize.scale - target.x * screenSize.rangeX;
+                originY = (menu.y + menu.height / 2) * screenSize.scale - target.y * screenSize.rangeY - screenSize.above;
+            }
+
+            const ease = reducedMotion.matches ? 1 : 1 - Math.exp(-4 * dt);
+            zoom.scale += (1 + (maxScale - 1) * amount - zoom.scale) * ease;
+            zoom.originX += (originX - zoom.originX) * ease;
+            zoom.originY += (originY - zoom.originY) * ease;
+
+            zoomLayer.style.transformOrigin = `${zoom.originX}px ${zoom.originY}px`;
+            zoomLayer.style.transform = `scale(${zoom.scale})`;
+        }
+
+        function updateSheet(dt) {
+            const goal = lockedPanel ? 1 - freeProgress : 0;
+            const step = reducedMotion.matches ? 1 : dt / OPEN_TIME;
+            openProgress += Math.max(-step, Math.min(step, goal - openProgress));
+
+            if (openProgress > 0) {
+                const box = sheetPanel.getBoundingClientRect();
+                const frameBox = sheet.getBoundingClientRect();
+                const x = box.left + box.width / 2 - frameBox.left;
+                const y = box.top + box.height / 2 - frameBox.top;
+                const farthestX = Math.max(Math.abs(x), Math.abs(frameBox.width - x));
+                const farthestY = Math.max(Math.abs(y), Math.abs(frameBox.height - y));
+                const eased = openProgress * openProgress * (3 - 2 * openProgress);
+                sheet.style.setProperty('--x', `${x}px`);
+                sheet.style.setProperty('--y', `${y}px`);
+                sheet.style.setProperty('--radius', `${Math.hypot(farthestX, farthestY) * eased}px`);
+            }
+            sheet.style.visibility = openProgress > 0 ? 'visible' : 'hidden';
+        }
+
+        function frame(now) {
+            if (!running) return;
+            const dt = Math.max(0, Math.min((now - lastTime) / 1000, 0.1));
+            lastTime = now;
+
+            let speed = 7;
+            if (mouse && lockedPanel) {
+                updateLocked(dt);
+            } else if (mouse) {
+                speed = updateFree(dt);
+            }
+
+            moveCamera(dt, speed);
+            updateRestTimer(dt);
+            updateZoom(dt);
+            updateSheet(dt);
+            backButton.style.display = touch && lockedPanel ? 'block' : 'none';
+
+            requestAnimationFrame(frame);
+        }
+
+/* ===========================  input  ================================= */
+        addEventListener('pointermove', (event) => {
+            if (!running) return;
+
+            if (event.pointerType === 'mouse') {
+                touch = false;
+                if (event.clientX || event.clientY) {
+                    mouse = { x: event.clientX, y: event.clientY };
+                }
+                return;
+            }
+
+            if (!drag) return;
+            if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) > 8)
+                dragged = true;
+            if (dragged) {
+                const moved = Math.hypot(event.clientX - drag.restX, event.clientY - drag.restY);
+                if (moved > 12) {
+                    drag.restX = event.clientX;
+                    drag.restY = event.clientY;
+                    restTimer = 0;
+                }
+                lookAt((event.clientX / innerWidth - 0.2) / 0.6, (event.clientY / innerHeight - 0.3) / 0.4);
+            }
+        });
+
+        room.addEventListener('pointerdown', (event) => {
+            dragged = false;
+            touch = event.pointerType !== 'mouse';
+            if (touch && !lockedPanel) {
+                mouse = null;
+                hoveredPanel = null;
+                restTimer = 0;
+                drag = {
+                    startX: event.clientX,
+                    startY: event.clientY,
+                    restX: event.clientX,
+                    restY: event.clientY,
+                };
+            }
+        });
+
+        function release() {
+            if (drag && !dragged) restTimer = null; // short tap must not start the timer
+            drag = null
+        }
+        addEventListener('pointerup', release);
+        addEventListener('pointercancel', release);
+
+        document.documentElement.addEventListener('pointerleave', () => {mouse = null});
+
+        room.addEventListener('click', (event) => {
+            if (dragged) {
+                event.preventDefault(); // drag must not open links
+                return;
+            }
+            const panel = event.target.closest('.panel');
+            const onLink = event.target.closest('a');
+            if (touch && !lockedPanel && panel && !onLink)
+                lock(panel);
+        });
+
+        room.addEventListener('focusin', (event) => {
+            if (event.target.matches(':focus-visible')) {
+                mouse = null;
+                lock(event.target.closest('.panel'));
+            }
+        });
+
+        backButton.addEventListener('click', unlock);
+        addEventListener('keydown', (event) => {if (event.key === 'Escape') unlock()});
+
+        addEventListener('resize', onResize);
+        measure();
+        const startMenu = MENUS.find((menu) => menu.id === START) || MENUS[0];
+        Object.assign(target, focusPoint(startMenu));
+        Object.assign(camera, target);
+        drawCamera();
+
+        // on ios always scroll to --run from css
+        const root = document.documentElement;
+        function pinScroll() {
+            if (!root.matches('.js.ios')) return;
+            const run = parseFloat(getComputedStyle(root).getPropertyValue('--run'));
+            if (Math.abs(scrollY - run) > 1) scrollTo(0, run);
+        }
+        history.scrollRestoration = 'manual';
+        addEventListener('load', pinScroll);
+        addEventListener('resize', pinScroll);
+        addEventListener('scrollend', pinScroll);
+        continueButton.addEventListener('click', pinScroll);
+        pinScroll();
+
+/* ================== intro screen =================== */
+        function allowContinue(label) {
+            continueButton.textContent = label;
+            continueButton.disabled = false;
+        }
+
+        function checkBackground() {
+            if (background.complete) {
+                allowContinue(background.naturalWidth ? 'Continue' : 'Continue without background');
+            }
+        }
+        background.addEventListener('load', checkBackground);
+        background.addEventListener('error', checkBackground);
+        checkBackground(); // if loaded before the script ran
+
+        continueButton.addEventListener('click', () => {
+            intro.hidden = true;
+            room.inert = false;
+            running = true;
+            lastTime = performance.now();
+            requestAnimationFrame(frame);
+        });
+
+        noJsButton.addEventListener('click', () => {document.documentElement.classList.remove('js'); scrollTo(0, 0)});
+    })();
+    </script>
 </body>
 </html>

@@ -440,8 +440,184 @@
         top: var(--run);
         box-shadow: 0 0 0 100vmax var(--bg);
     }
+    html.js.ios #rotate[open] {
+        position: absolute;
+        inset: auto;
+        top: var(--run);
+        left: 0;
+        height: 100svh;
+        z-index: 99;
+        touch-action: none;
+    }
 
-/* fx> */
+    #rotate[open] {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: safe center;
+        gap: 24px;
+        position: fixed;
+        inset: 0;
+        box-sizing: border-box;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 24px clamp(34px, calc(10vw + 2px), 66px);
+        border: 0;
+        text-align: center;
+        overflow: auto;
+        background: var(--bg);
+        color: var(--text);
+        box-shadow: 0 0 0 100vmax var(--bg);
+        line-height: 1.6;
+        opacity: 0;
+        transition: opacity .3s ease; /* duration must match FADE in js */
+    }
+    #rotate.visible[open] {
+        opacity: 1;
+    }
+    #rotate::backdrop {
+        background: transparent;
+    }
+    #rotate h2:focus {
+        outline: none;
+    }
+    #rotate svg {
+        flex: none;
+        width: 56px;
+        height: 56px;
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    #rotate h2 {
+        font-size: clamp(18px, 5.4vw, 22px);
+        font-weight: 600;
+        letter-spacing: -.02em;
+    }
+    #rotate p {
+        max-width: 36ch;
+        font-size: 14px;
+        line-height: 1.8;
+        color: var(--muted);
+    }
+    #pull {
+        position: relative;
+        flex: none;
+        width: min(100% - 12px, 360px); /* 6px on each side for the track */
+        height: 72px;
+        margin-block: 6px;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        cursor: grab;
+        outline: none;
+    }
+    #pull::before {
+        content: "";
+        position: absolute;
+        inset: -6px;
+        border-radius: 28px;
+        box-shadow:
+            inset 0 2px 8px color-mix(in srgb, var(--accent) 35%, transparent),
+            inset 0 -1px 2px color-mix(in srgb, var(--text) 12%, transparent);
+    }
+    #pull::after {
+        content: "‹‹";
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        translate: 0 -50%;
+        color: var(--muted);
+        opacity: .6;
+        font-size: 20px;
+    }
+    .pull-end {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        translate: 0 -50%;
+        color: var(--muted);
+        opacity: .6;
+        font-size: 20px;
+    }
+    #pull-frame {
+        z-index: 1;
+        background: var(--bg);
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(50% - 32px - var(--left, 0px));
+        right: calc(50% - 32px - var(--right, 0px));
+        overflow: hidden;
+        border: 1.5px solid var(--accent);
+        border-radius: 22px;
+        transition: left .25s, right .25s, background .15s, color .15s;
+    }
+    #pull.dragging {
+        cursor: grabbing;
+    }
+    #pull.dragging #pull-frame {
+        transition: background .15s, color .15s;
+    }
+    #pull.ready #pull-frame {
+        background: var(--accent);
+        color: var(--on-accent);
+    }
+    #pull:focus-visible #pull-frame {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+    }
+    #pull-grip,
+    .pull-text {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    #pull-grip {
+        width: 61px;
+        left: 0;
+        font-size: 22px;
+    }
+    #pull[data-side="left"] #pull-grip {
+        left: auto;
+        right: 0;
+    }
+    .pull-text {
+        visibility: hidden;
+        flex-wrap: wrap;
+        align-content: center;
+        column-gap: .6em;
+        box-sizing: border-box;
+        padding: 0 2px;
+        font-family: ui-monospace, "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+        font-size: clamp(11px, 3vw, 13px);
+        line-height: 1.25;
+    }
+    .pull-text span {
+        opacity: 0;
+        transition: opacity .12s;
+    }
+    .pull-text span.shown {
+        opacity: 1;
+    }
+    .pull-text[data-side="right"] {
+        left: 61px;
+    }
+    .pull-text[data-side="left"] {
+        right: 61px;
+    }
+    #pull[data-side="right"] .pull-text[data-side="right"],
+    #pull[data-side="left"] .pull-text[data-side="left"] {
+        visibility: visible;
+    }
     #fx {
         display: none;
         position: fixed;
@@ -457,7 +633,6 @@
         position: absolute;
         height: 100%;
     }
-/* <fx */
 </style>
 </head>
 <body>
@@ -568,6 +743,24 @@
 
     <button id="back" type="button">← Back</button>
 
+    <dialog id="rotate" aria-labelledby="rotate-title">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 7 L44 41 H4 Z"/>
+            <path d="M24 20 v9 M24 35 v.01"/>
+        </svg>
+        <h2 id="rotate-title" tabindex="-1" autofocus>No vertical mode yet</h2>
+        <p>Hotoe is made for desktops, so this website is designed for horizontal screens. Rotate your device, or pull to choose.</p>
+        <div id="pull" tabindex="0" role="slider" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"
+             aria-label="Left: visit the no-JS version. Right: use the un-optimized version. Arrows to pull, Enter to confirm">
+            <span class="pull-end" aria-hidden="true">››</span>
+            <div id="pull-frame" aria-hidden="true">
+                <div class="pull-text" data-side="left">Visit the no-JS version</div>
+                <div id="pull-grip">↔</div>
+                <div class="pull-text" data-side="right">I agree on using the un-optimized version</div>
+            </div>
+        </div>
+    </dialog>
+
     <script>
         addEventListener('error', (event) => {
             const button = document.getElementById('continue');
@@ -654,6 +847,25 @@
         }
         world.style.width = `${PICTURE.width}px`;
         world.style.height = `${PICTURE.height}px`;
+
+        /* effect after intro screen
+        one person said it looks "very anime", lol */
+        const FX = {
+            out: 0.3,
+            shrink: 0.5,
+            pause: 0.2,
+            charge: 0.7,
+            hold: 0.18,
+            release: 0.4,
+            dot: 60,
+            squeeze: 70,
+            shake: 10,
+            centerY: 0.25,
+        };
+
+        // orientation warning
+        const FADE = 300;
+        const RESISTANCE = 2.2;  // slider has to be stifffff
 
         function measure() {
             const root = document.documentElement;
@@ -769,13 +981,13 @@
         }
 
         function updateLocked(dt) {
-            if (lockMousePosition) { // only after the mouse actually moved
+            if (lockMousePosition) {
                 const moved = Math.hypot(mouse.x - lockMousePosition.x, mouse.y - lockMousePosition.y);
                 if (moved > 30) lockMousePosition = null;
             }
 
             if (!lockMousePosition && !isCursorOnSheet()) {
-                freeProgress += dt / duration(FREE_TIME);
+                freeProgress += dt / duration(FREE_TIME); // only after the mouse actually moved
             } else {
                 freeProgress = Math.max(0, freeProgress - dt * 2);
             }
@@ -905,18 +1117,6 @@
             sheet.style.visibility = openProgress > 0 ? 'visible' : 'hidden';
         }
 
-        const FX = { 
-            out: 0.3,
-            shrink: 0.5,
-            pause: 0.2,
-            charge: 0.7,
-            hold: 0.18,
-            release: 0.4,
-            dot: 60,
-            squeeze: 70,
-            shake: 10,
-            centerY: 0.25,
-        };
         const fx = document.getElementById('fx');
         const brush = fx.getContext('2d');
         let fxTime = null;
@@ -1074,10 +1274,11 @@
                 lookAt((event.clientX / innerWidth - 0.2) / 0.6, (event.clientY - spanTop) / span);
              /* lol,,, imagine you would use a ~^horisontal website with your screen turned vertically~~
                 i dont have to imagine...
-                   (˙~˙ ) 
-                   
-                        why is it ~^horizontal in general?
-                        should i think of vertical~~ version before its too late? */
+                   (˙~˙ ) */
+
+             /* P.S. ~  I realized I was making a horizontal website because hotoe is intended to work on desktops,
+               which are primarily horizontal. So the website is meant to be opened horizontally
+                and I^ have an **excuse** to not invent anything new for vertical devices :P  */
             }
         });
 
@@ -1176,7 +1377,123 @@
         });
 
         noJsButton.addEventListener('click', () => {document.documentElement.classList.remove('js'); scrollTo(0, 0)});
+
+        const rotateScreen = document.getElementById('rotate');
+        const pull = document.getElementById('pull');
+        const portrait = matchMedia('(orientation: portrait)');
+        let dismissed = false;
+        let closeTimer = null;
+        let pullStart = null;
+        let pulled = 0;
+        const ios = document.documentElement.classList.contains('ios');
+
+        function blockPage(on) {
+            if (!ios) return;
+            for (const element of [intro, document.getElementById('stage'), backButton])
+                element.inert = on;
+        }
+
+        for (const text of pull.querySelectorAll('.pull-text')) {
+            text.replaceChildren(...text.textContent.split(' ').map((word) => {
+                const span = document.createElement('span');
+                span.textContent = word;
+                return span;
+            }));
+        }
+
+        function setPull(value) {
+            pulled = Math.max(-1, Math.min(1, value));
+            const side = pulled < 0 ? 'left' : 'right';
+            const amount = Math.abs(pulled);
+            const stretch = 1 - (1 - amount) ** RESISTANCE;
+            const max = pull.clientWidth / 2 - 32;
+            const ready = amount >= 1
+
+            if (amount) pull.dataset.side = side;
+            pull.style.setProperty('--left', `${side === 'left' ? max * stretch : 0}px`);
+            pull.style.setProperty('--right', `${side === 'right' ? max * stretch : 0}px`);
+            for (const text of pull.querySelectorAll('.pull-text')) {
+                text.style.width = `${max}px`;
+                for (const word of text.children) {
+                    const needed = side === 'right' ? word.offsetLeft + word.offsetWidth : max - word.offsetLeft;
+                    word.classList.toggle('shown', text.dataset.side === side && needed <= max * stretch + 2);
+                }
+            }
+            if (ready && !pull.classList.contains('ready')) navigator.vibrate?.(15);
+            pull.classList.toggle('ready', ready);
+            pull.setAttribute('aria-valuenow', Math.round(pulled * 100));
+        }
+
+        function choose() {
+            const noJs = pulled < 0
+            dismissed = true;
+            portrait.removeEventListener('change', checkOrientation);
+            if (noJs) {
+                unlock();
+                running = false;
+                fx.style.display = 'none';
+                noJsButton.click();
+            }
+            checkOrientation();
+        }
+
+        function checkOrientation() {
+            if (!dismissed && portrait.matches) {
+                clearTimeout(closeTimer);
+                if (!rotateScreen.open) {
+                    ios ? rotateScreen.show() : rotateScreen.showModal();
+                    blockPage(true);
+                    pullStart = null;
+                    pull.classList.remove('dragging');
+                    setPull(0);
+                    rotateScreen.offsetWidth;
+                }
+                rotateScreen.classList.add('visible');
+            } else if (rotateScreen.open) {
+                rotateScreen.classList.remove('visible');
+                clearTimeout(closeTimer);
+                closeTimer = setTimeout(() => rotateScreen.close(), FADE);
+            }
+        }
+
+        pull.addEventListener('pointerdown', (event) => {
+            if (!event.isPrimary || event.button !== 0 || dismissed) return;
+            pull.setPointerCapture(event.pointerId);
+            pull.classList.add('dragging');
+            pullStart = event.clientX;
+        });
+        pull.addEventListener('pointermove', (event) => {
+            if (pullStart === null || !event.isPrimary) return;
+            setPull((event.clientX - pullStart) / Math.min(180, innerWidth * 0.42));
+        });
+        function endPull(event) {
+            if (pullStart === null || !event.isPrimary) return;
+            pullStart = null;
+            pull.classList.remove('dragging');
+            if (event.type === 'pointerup' && Math.abs(pulled) >= 1) choose();
+            else setPull(0)
+        }
+        pull.addEventListener('pointerup', endPull);
+        pull.addEventListener('pointercancel', endPull);
+        pull.addEventListener('keydown', (event) => {
+            if (dismissed) return;
+            if (event.key === 'ArrowLeft') setPull(pulled - 0.25);
+            else if (event.key === 'ArrowRight') setPull(pulled + 0.25);
+            else if (event.key === 'Enter' && Math.abs(pulled) >= 1) choose();
+            else return;
+            event.preventDefault();
+        });
+
+        rotateScreen.addEventListener('cancel', (event) => event.preventDefault());
+        rotateScreen.addEventListener('close', () => {
+            if (rotateScreen.open) return;
+            blockPage(false);
+            checkOrientation();
+        });
+        portrait.addEventListener('change', checkOrientation);
+        checkOrientation();
     })();
+
     </script>
 </body>
 </html>
